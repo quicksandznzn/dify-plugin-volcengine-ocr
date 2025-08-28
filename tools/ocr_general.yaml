@@ -1,0 +1,88 @@
+identity:
+  name: ocr_general
+  author: quicksandzn
+  label:
+    en_US: General Text Recognition
+    zh_Hans: 通用文字识别
+  icon: icon.svg
+description:
+  human:
+    en_US: Extract text from images using Volcengine OCR general text recognition API
+    zh_Hans: 使用火山引擎 OCR 通用文字识别 API 从图像中提取文字
+  llm: Extract text content from uploaded images using Volcengine's optical character recognition technology. Supports various image formats and returns recognized text with confidence scores.
+parameters:
+  - name: image
+    type: file
+    required: true
+    label:
+      en_US: Image
+      zh_Hans: 图片
+    human_description:
+      en_US: The image file to perform OCR on
+      zh_Hans: 要进行 OCR 识别的图片文件
+    llm_description: Upload an image file (PNG, JPG, JPEG, BMP, TIFF, WebP) to extract text content from
+    form: form
+  - name: mode
+    type: select
+    required: false
+    label:
+      en_US: Recognition Mode
+      zh_Hans: 识别模式
+    human_description:
+      en_US: Text recognition mode
+      zh_Hans: 文字识别模式
+    llm_description: Choose recognition mode - default mode or text block mode for better text grouping
+    form: form
+    default: default
+    options:
+      - value: "default"
+        label:
+          en_US: Default Mode
+          zh_Hans: 默认模式
+      - value: "text_block"
+        label:
+          en_US: Text Block Mode
+          zh_Hans: 文本块模式
+  - name: approximate_pixel
+    type: number
+    required: false
+    label:
+      en_US: Approximate Pixel
+      zh_Hans: 近似像素
+    human_description:
+      en_US: Text lines with height difference within this pixel value will be considered as the same line
+      zh_Hans: 文本行高度差距在此像素值内时近似为同一行
+    llm_description: Set pixel threshold for line grouping, default is 0
+    form: form
+    default: 0
+    min: 0
+    max: 100
+  - name: filter_thresh
+    type: number
+    required: false
+    label:
+      en_US: Filter Threshold
+      zh_Hans: 过滤阈值
+    human_description:
+      en_US: Text lines with confidence score below this threshold will be filtered out
+      zh_Hans: 置信分数低于此阈值的文本行将被过滤掉
+    llm_description: Set confidence threshold for filtering low-quality text recognition results, range 0-100
+    form: form
+    default: 80
+    min: 0
+    max: 100
+  - name: half_to_full
+    type: boolean
+    required: false
+    label:
+      en_US: Half to Full Character
+      zh_Hans: 半角转全角
+    human_description:
+      en_US: Map some English characters in Chinese text lines to Chinese characters
+      zh_Hans: 将中文文本行中部分英文字符映射为中文字符
+    llm_description: Enable to convert half-width characters to full-width characters in Chinese text
+    form: form
+    default: false
+extra:
+  python:
+    source: tools/ocr_general.py

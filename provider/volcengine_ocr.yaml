@@ -1,0 +1,42 @@
+identity:
+  author: quicksandzn
+  name: volcengine_ocr
+  label:
+    en_US: Volcengine OCR
+    zh_Hans: 火山引擎 OCR
+  description:
+    en_US: Volcengine OCR for text recognition
+    zh_Hans: 火山引擎 OCR 文字识别
+  icon: icon.svg
+credentials_for_provider:
+  access_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Access Key
+      zh_Hans: Access Key
+    placeholder:
+      en_US: Please input your Access Key
+      zh_Hans: 请输入你的 Access Key
+    help:
+      en_US: Get your Access Key from Volcengine Console
+      zh_Hans: 从火山引擎控制台获取您的 Access Key
+    url: https://console.volcengine.com/iam/keymanage/
+  secret_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Secret Key
+      zh_Hans: Secret Key
+    placeholder:
+      en_US: Please input your Secret Key
+      zh_Hans: 请输入你的 Secret Key
+    help:
+      en_US: Get your Secret Key from Volcengine Console
+      zh_Hans: 从火山引擎控制台获取您的 Secret Key
+    url: https://console.volcengine.com/iam/keymanage/
+tools:
+  - tools/ocr_general.yaml
+extra:
+  python:
+    source: provider/volcengine_ocr.py
